@@ -15,3 +15,20 @@
     you call it it gets copied into that file.
     For a module it just exists and any file that call it just gets access to it.
     There is no need for copying it just exists and you can use it now.
+
+6. Coupling
+    how interdependent different items are
+
+7. Orthogonal
+    Items/Operations are independent of one another so changing one doesn't
+    affect the other
+
+8. Method Signature
+    Part of a method declaration that uniquely identifies it within
+    it's current scope
+
+9. Logical Coupling
+    Basically Git history of modules or methods and how they relate
+
+10. Physical Coupling
+    What the compiler sees. How your dependencies and imports affect the current state
