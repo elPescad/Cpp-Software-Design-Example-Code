@@ -131,3 +131,74 @@ void setBuffer() {
     alignas(64) char arr[N]; // stack allocated buffer within method came from BUFFER var
     (void)arr;
 }
+
+// friend keyword
+
+// ClassC grabs the friend method and only the friend method declared in ClassA
+// Cannot declare gotClassC until after ClassA is defined
+class ClassA; 
+
+class ClassC {
+public:
+    bool gotClassC(ClassA&);
+};
+
+class ClassA {
+private:
+    // ClassB gets access to ClassA's private items
+    friend class ClassB;
+    int a = 12;
+    bool got = true;
+
+    // outsideMet is a method that doesn't belong to ClassA
+    // it has access to the entierty of classA's private items
+    friend int outsideMet(ClassA&);
+
+    bool hello() {
+        std::cout << "Hello Private\n";
+        return true;
+    }
+
+    // gotClassC belongs to ClassC but has access to all of ClassA's
+    // private items
+    friend bool ClassC::gotClassC(ClassA&);
+
+public:
+    bool helloPublic() {
+        std::cout << "Hello Public\n";
+        return true;
+    }
+
+    void insideMet(ClassA&);
+};
+
+// declares the friend method with access to private items
+bool ClassC::gotClassC(ClassA& myA) {
+    return myA.got;
+}
+
+// Able to directly access all of ClassA's private items via
+// ClassA item as if they were public or within the object itself
+class ClassB {
+private:
+    ClassA myA;
+public:
+    bool gotHello() {
+        return myA.hello();
+    }
+};
+
+
+// The friend method not apart of A but with access to 
+// A's private items
+int outsideMet(ClassA& myA) {
+    return myA.a;
+}
+
+// A method of A declared outside of A
+// Since it's a method of A it has access to
+// A's private methods as if we were declaring it within
+// A's bounds
+void ClassA::insideMet(ClassA& myA) {
+    myA.hello();
+}
