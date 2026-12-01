@@ -101,12 +101,15 @@ private:
 // is the template
 // ex:
 template<typename T>
-int getSize(T a) {
+int getSize(const T& a) {
     return a.size();
 }
 
 // override just in case the user uses an number like an int or double
 // rather than a container like a vector or priority queue
+// however in this case only double would be caught since it need to be an EXACT match.
+// int would not convert and neither would long long.
+// they would run the previous getSize and throw an error.
 void getSize(double a) {
     std::cout << "Not a container\n";
 }
@@ -121,9 +124,10 @@ void getSize(double a) {
 // #2 putting constant variables will work and is good for 
 // unchainging containers or stack allocations.
 // ex:
-const int BUFFER = 10000;
+constexpr std::size_t BUFFER = 10000;
 
-template <int bufferSize>
+template <std::size_t N>
 void setBuffer() {
-    char arr[bufferSize]; // stack allocated buffer within method came from BUFFER var
+    alignas(64) char arr[N]; // stack allocated buffer within method came from BUFFER var
+    (void)arr;
 }
