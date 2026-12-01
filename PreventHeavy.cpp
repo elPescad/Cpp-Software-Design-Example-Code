@@ -12,7 +12,7 @@ struct PreventHeavy::heavyFunc {
     }
 };
 
-// : is a member initializer. It initializes members before the main {} body
+// : is a member initializer. It initializes members before the main "{}" body
 PreventHeavy::PreventHeavy() : ptr(std::make_unique<heavyFunc>()) {}
 
 // default tells compiler to clean up all member variables
