@@ -90,3 +90,40 @@ private:
         std::cout << "Downloading " << file_ << "\n";
     }
 };
+
+
+/* ---------------------------------------------
+ *      TEMPLATES (SMALL SECTION)
+ * ---------------------------------------------
+ */
+// templates are used to put any type into a parameter
+// syntax follows template first then whatever follows on the next line
+// is the template
+// ex:
+template<typename T>
+int getSize(T a) {
+    return a.size();
+}
+
+// override just in case the user uses an number like an int or double
+// rather than a container like a vector or priority queue
+void getSize(double a) {
+    std::cout << "Not a container\n";
+}
+
+// Templates can house regular types. However templates are
+// compile time features not run time features
+// this means two things. 
+
+// #1 trying to put dynamic variables in a template
+// won't work (compile time error).
+
+// #2 putting constant variables will work and is good for 
+// unchainging containers or stack allocations.
+// ex:
+const int BUFFER = 10000;
+
+template <int bufferSize>
+void setBuffer() {
+    char arr[bufferSize]; // stack allocated buffer within method came from BUFFER var
+}
