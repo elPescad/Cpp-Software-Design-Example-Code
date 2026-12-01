@@ -132,8 +132,10 @@ void setBuffer() {
     (void)arr;
 }
 
-// friend keyword
-
+/* ---------------------------------------------
+ *                FRIEND SECTION
+ * ---------------------------------------------
+ */
 // ClassC grabs the friend method and only the friend method declared in ClassA
 // Cannot declare gotClassC until after ClassA is defined
 class ClassA; 
