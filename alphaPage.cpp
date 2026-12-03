@@ -247,3 +247,13 @@ int outsideMet(ClassA& myA) {
 void ClassA::insideMet(ClassA& myA) {
     myA.hello();
 }
+
+/* ---------------------------------------------
+ *              PROTECTED SECTION
+ * ---------------------------------------------
+ */
+
+ // Protected doesn't need it's own code
+ // It's a simple concept explained in one line below.
+
+ // Protected allows derived classes to access the parent's class "private" items.
