@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <mutex>
+#include <memory>
 
 int main(int argc, char** argv) {
     std::cout << "Hello World\n";
@@ -91,6 +92,48 @@ private:
     }
 };
 
+//passkey idiom
+
+// We create PassKey as the passkey class
+// which we use later to create another class.
+template<typename T>
+class PassKey {
+    friend T;
+
+    // We use explicit to prevent callers from by passing with {}
+    explicit PassKey() = default;
+    PassKey(const PassKey&) = default;
+    // prevents operating like x = y.
+    // Can't overwrite a PassKey object with another
+    // PassKey Object
+    PassKey& operator=(const PassKey&) = delete;
+};
+
+class Factory;
+
+// Widget forces you to use PassKey with whatever class you are creating
+// Widget with. PassKey is necessary.
+// You cannot create Widget without passing a PassKey
+// to it's constructor
+class Widget {
+private:
+    int val;
+
+public:
+    // Pass the Factory object as the template
+    // var to PassKey that way they become friends
+    // use PassKey to create a new Widget object
+    Widget(PassKey<Factory>, int value) : val(value) {};
+};
+
+class Factory {
+public:
+    // return a unique ptr that points to a new 
+    // Widget object
+    static std::unique_ptr<Widget> create(int value) {
+        return std::make_unique<Widget>(PassKey<Factory>{}, value);
+    }
+};
 
 /* ---------------------------------------------
  *      TEMPLATES (SMALL SECTION)
@@ -100,7 +143,7 @@ private:
 // syntax follows template first then whatever follows on the next line
 // is the template
 // ex:
-template<typename T>
+template <typename T>
 int getSize(const T& a) {
     return a.size();
 }
