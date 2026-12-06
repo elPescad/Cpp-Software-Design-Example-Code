@@ -5,6 +5,14 @@
 
 int main(int argc, char** argv) {
     std::cout << "Hello World\n";
+
+    // ADL (Argument Dependent Lookup) fact
+    // This is what the statement above looks like without ADL
+    // It means a compiler can find functions in a namespace without
+    // you explicilty typing out the name space (e.g. std)
+    // In this case the << operator would look like this below
+    std::operator<<(std::cout, "Hello World\n"); // Without ADL!
+
     return 0;
 }
 
@@ -253,7 +261,42 @@ void ClassA::insideMet(ClassA& myA) {
  * ---------------------------------------------
  */
 
- // Protected doesn't need it's own code
- // It's a simple concept explained in one line below.
+// Protected doesn't need it's own code
+// It's a simple concept explained in one line below.
 
- // Protected allows derived classes to access the parent's class "private" items.
+// Protected allows derived classes to access the parent's class "private" items.
+
+// ---------------------------------------------------------------------------------
+
+// Standard library modification example
+// custom object
+class SomeObject {
+public:
+    std::string a = "This does something";
+
+    // Custom swap method defined outside of SomeObject but is a friend of SomeObject
+    friend void swap(SomeObject& a, SomeObject& b) {
+        SomeObject tmp(std::move(a));
+        a = std::move(b);
+        b = std::move(tmp);
+    }
+};
+
+// Technically not Necessary since SomeObject is the only parameter
+// passed and swap is a friend of SomeObject therefore
+// it can be passed outside without declaration specifically for only
+// SomeObject. Will fail for anything else
+void swap(SomeObject& a, SomeObject& b);
+
+template<typename T>
+void do_something(T& a, T& b) {
+    // Brings std::swap into local scope so it is available as a fallback
+    // if T has no custom swap in its associated namespace.
+    using std::swap;
+    // Unqualified call triggers both standard lookup (finding std::swap)
+    // and ADL (finding a custom swap in T's associated namespace, such as
+    // SomeObject's hidden friend). Because non-template functions beat
+    // function templates in overload resolution, the custom swap wins for
+    // SomeObject, while std::swap is used for types without one.
+    swap(a, b);
+}
