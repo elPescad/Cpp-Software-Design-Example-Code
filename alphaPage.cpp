@@ -330,13 +330,13 @@ public:
     User(const User& other) = delete;
     // copy assignment (a=b)
     // const cuz no modify of other
-    User operator=(const User& other) = delete;
+    User& operator=(const User& other) = delete;
 
     // Did this cuz I was bored serves absolutely no purpose
     // for the example I'm trying to show
     int makeUsers() {
         for(int i = 0; i < 100; i++) {
-            userLst[i] = std::make_unique<User>();
+            userLst[i] = std::make_unique<User>("user", i);
         }
     }
 };
