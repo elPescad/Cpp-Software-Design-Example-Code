@@ -346,6 +346,7 @@ public:
 // that way if we made say an unordered_map we can hash our class
 template <>
 class std::hash<User> {
+public:
     std::size_t operator()(const User& a) {
         return std::hash<int>{}(a.id) ^ std::hash<string>{}(a.name) << 1;
     }
