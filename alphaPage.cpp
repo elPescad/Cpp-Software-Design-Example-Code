@@ -300,3 +300,53 @@ void do_something(T& a, T& b) {
     // SomeObject, while std::swap is used for types without one.
     swap(a, b);
 }
+
+/* ---------------------------------------------
+ *    STANDARD LIBRARY SPECIALIZATION SECTION
+ * ---------------------------------------------
+ */
+
+// custom User class
+class User {
+private:
+    const int userNums = 100;
+    // unique ptrs instead of raw new because
+    // unique ptrs follow RAII (defined and show above)
+    std::unique_ptr<User> userLst[100];
+
+public:
+    int id;
+    std::string name;
+
+    // initialize name and id. You have to otherwise we can't hash it
+    // properly and I'm too lazy to think of some fancy way to do it
+    User(std::string Name, int user_id) : name(Name), id(user_id) {};
+    ~User() = default;
+    // move constructor (User a = std::move(b))
+    // no const cuz ur literally definitely modifying memory address
+    User(User&& other) = delete;
+    // copy constructor (User a = b)
+    // const cuz no modify of other
+    User(const User& other) = delete;
+    // copy assignment (a=b)
+    // const cuz no modify of other
+    User operator=(const User& other) = delete;
+
+    // Did this cuz I was bored serves absolutely no purpose
+    // for the example I'm trying to show
+    int makeUsers() {
+        for(int i = 0; i < 100; i++) {
+            userLst[i] = std::make_unique<User>();
+        }
+    }
+};
+
+// we need this to be a template because well hash is a template
+// but also because we are specializing hash to also take our class
+// that way if we made say an unordered_map we can hash our class
+template <>
+class std::hash<User> {
+    std::size_t operator()(const User& a) {
+        return std::hash<int>{}(a.id) ^ std::hash<string>{}(a.name) << 1;
+    }
+};
